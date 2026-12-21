@@ -1,0 +1,8 @@
+name: RealNames
+version: 1.1.0
+api-version: '26.3'
+main: survival.RealNames
+commands:
+  realname:
+    aliases: [실명]
+    description: 채팅, 탭 목록, 이름표에 사용할 이름 등록

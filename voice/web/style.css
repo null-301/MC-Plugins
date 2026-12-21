@@ -1,0 +1,76 @@
+:root{
+  color-scheme:dark;
+  --bg:#111518;--panel:#1b2125;--line:#333c41;--ink:#f4f7f8;--sub:#b0bac0;
+  --green:#78e2b6;--red:#ffa398;
+  font:clamp(16px,min(.94vw,1.85vh),32px)/1.5 "Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-width:78rem;word-break:keep-all}
+h1,h2,h3,p{margin:0}
+.icons{position:absolute;width:0;height:0}
+svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:82rem;margin:0 auto;max-width:calc(100% - 4rem)}
+.bar,.brand,h2,.heading,.buttons,.online{display:flex;align-items:center;gap:.75rem}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+header>.bar{height:4.8rem;justify-content:space-between}
+.brand{font-size:1.2rem}
+.brand svg{color:var(--green);width:1.6em;height:1.6em}
+#account{gap:1.2rem}#who{font-weight:700}
+.online{color:var(--green);gap:.45rem;font-size:.92rem}
+.online::before{content:"";width:.52rem;height:.52rem;border-radius:50%;background:currentColor}
+#exit{padding:.45rem 1.05rem;min-height:auto;font-size:.91rem}
+#welcome{max-width:39rem;margin:9vh auto;padding:2.6rem;text-align:center}
+#welcome p{margin-top:1rem}
+#welcome .note{font-size:.88rem}
+#permission{margin-top:1.45rem;padding:1.25rem;text-align:left;background:var(--bg);border-radius:.55rem}
+#permission label{display:flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:700}
+#optIn{width:1.2rem;height:1.2rem;margin:0;accent-color:var(--green)}
+#permission p{margin-top:.65rem;font-size:.93rem}
+#connect{margin:1.6rem 0 .4rem;min-width:17rem}
+.heading{gap:1.3rem;margin:2.25rem 0 1.5rem}
+h1{font-size:2rem;line-height:1.3;letter-spacing:-.045em}
+h2{font-size:1.17rem;letter-spacing:-.025em}
+h2 svg{color:#c1cdd2}
+h3{font-size:1.32rem;margin:1.35rem 0 .4rem}
+p,footer{color:var(--sub)}
+footer{font-size:.91rem;margin:1.25rem 0 1.8rem}
+.grid,.devices{display:grid;gap:1.28rem}
+.grid{grid-template-columns:1.25fr 1fr}
+.devices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.column{display:contents}
+.devices,#callPanel{grid-column:1}
+#listenPanel,#broadcastPanel{grid-column:2}
+.devices,#listenPanel{grid-row:1}
+#callPanel,#broadcastPanel{grid-row:2}
+section{background:var(--panel);border:1px solid var(--line);border-radius:.85rem;padding:1.75rem;min-width:0}
+.devices section{display:flex;flex-direction:column;min-height:15.3rem}
+.deviceState{font-size:2.1rem;line-height:1.35;margin:1.35rem 0 1.8rem;letter-spacing:-.04em}
+.deviceState.on{color:var(--green)}
+.devices button{margin-top:auto}
+button{font:inherit;line-height:1.35;font-weight:700;cursor:pointer;background:#2b353b;border:1px solid #455158;color:var(--ink);border-radius:.55rem;padding:.72rem 1.1rem;min-height:2.95rem;overflow-wrap:anywhere}
+button:hover:not(:disabled){filter:brightness(1.17)}
+button:focus-visible{outline:3px solid #f7d895;outline-offset:3px}
+button:disabled{color:#929da4;background:#22292e;cursor:default;border-color:#394249}
+button.primary:not(:disabled){background:var(--green);color:#0c2a20;border-color:var(--green)}
+button.stop{color:#ffb1a8;border-color:#86534f;background:#402928}
+.notice{margin:.9rem 0 .42rem;line-height:1.4;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
+.notice.live{color:var(--red)}
+#listenPanel,#broadcastPanel,#callPanel{min-height:13rem}
+#listenPanel,#broadcastPanel{display:flex;flex-direction:column;align-items:flex-start}
+#explain,#broadcastHint{flex:1}
+#listenPanel.live,#broadcastPanel.live{border-color:#c67a71}
+.grid p{font-size:.96rem}
+#broadcastPanel button{margin-top:1.1rem}
+#targets{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+#targets button{padding:.5rem;font-size:.93rem;min-height:2.6rem}
+#targets button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+#listenPanel .buttons{margin-top:.85rem}
+#listenPanel .buttons:has(>button[hidden]+button[hidden]){display:none}
+#contacts>p,#noPhone{margin-top:1rem}
+#peers{margin-top:.85rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+#peers button{text-align:left;font-size:.94rem}
+.buttons{margin-top:1.2rem}
+.buttons button{min-width:7rem}
+#error:not(:empty){position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);padding:.85rem 1.5rem;background:#542f30;color:#ffddd7;border:1px solid #b9716b;border-radius:.55rem}

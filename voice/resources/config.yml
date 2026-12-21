@@ -1,0 +1,10 @@
+# HTTPS와 프록시 준비 전에는 로컬에서만 사용합니다.
+origin: http://127.0.0.1:8787
+port: 8787
+bind: 127.0.0.1
+proxy: 127.0.0.1
+# UUID 목록. 각 역할은 별개이며 OP에게도 자동 부여하지 않습니다.
+roles:
+  listen: []
+  broadcast: []
+  call: []

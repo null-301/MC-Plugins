@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마인크래프트 음성 채팅</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4"/></symbol>
+  <symbol id="microphone" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+  <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+  <symbol id="phoneIcon" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></symbol>
+  <symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 7a6.5 6.5 0 0 0 0 10M16 7a6.5 6.5 0 0 1 0 10M5 4a10.5 10.5 0 0 0 0 16M19 4a10.5 10.5 0 0 1 0 16"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h5l11-5v16L8 15H3zM8 9v6l1 6H6l-1-6M22 9v6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg><use href="#wave"/></svg>마인크래프트 음성 채팅</strong>
+    <div id="account" class="bar" hidden>
+      <span id="who"></span><span class="online">연결됨</span><button id="exit">나가기</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="welcome">
+    <h1>음성 채팅 연결</h1>
+    <p id="hint">게임에서 <b>/audio</b>를 입력하고 받은 링크를 열어 주세요.</p>
+    <div id="permission" hidden>
+      <label><input id="optIn" type="checkbox" autocomplete="off" aria-describedby="terms">이번 접속 동안 관리자 원거리 청취 허용</label>
+      <p id="terms">마이크를 켜면 관리자가 거리와 관계없이 추가 승인 없이 내 목소리를 들을 수 있습니다. 청취 중에는 관리자 이름이 표시되며 언제든 동의를 철회할 수 있습니다.</p>
+      <p>선택하지 않아도 근거리 대화에 참여할 수 있습니다.</p>
+    </div>
+    <button class="primary" id="connect" hidden>마이크를 끄고 입장</button>
+    <p class="note">링크는 본인만 60초 안에 한 번 사용할 수 있습니다.</p>
+  </section>
+  <div id="room" hidden>
+    <div class="heading"><h1 id="mode"></h1><p id="range"></p></div>
+    <div class="grid">
+      <div class="column">
+        <div class="devices">
+          <section id="inputDevice">
+            <h2><svg><use href="#microphone"/></svg>마이크</h2>
+            <strong class="deviceState" id="micState"></strong>
+            <button id="mic"></button>
+          </section>
+          <section id="outputDevice">
+            <h2><svg><use href="#headphones"/></svg>듣기</h2>
+            <strong class="deviceState" id="earsState"></strong>
+            <button id="ears"></button>
+          </section>
+        </div>
+        <section id="callPanel">
+          <h2><svg><use href="#phoneIcon"/></svg>1:1 통화</h2>
+          <div id="phone" hidden>
+            <h3 id="caller"></h3><p id="callHint"></p>
+            <div class="buttons"><button class="primary" id="accept">수락</button><button id="cancel">거절</button></div>
+          </div>
+          <div id="contacts" hidden><p>통화할 사람을 선택하세요.</p><div id="peers"></div></div>
+          <p id="noPhone">받은 통화 초대가 없습니다.</p>
+        </section>
+      </div>
+      <div class="column">
+        <section id="listenPanel">
+          <h2><svg><use href="#radio"/></svg>관리자 원거리 청취</h2>
+          <div id="watch" class="notice" role="status"></div>
+          <p id="explain"></p>
+          <div id="targets" aria-label="청취 가능한 참가자" hidden></div>
+          <div class="buttons">
+            <button id="listen" hidden>청취 중지</button>
+            <button id="consent" hidden></button>
+          </div>
+        </section>
+        <section id="broadcastPanel">
+          <h2><svg><use href="#speaker"/></svg>전체 방송</h2>
+          <div id="onair" class="notice" role="status"></div>
+          <p id="broadcastHint"></p>
+          <button id="broadcast" hidden></button>
+        </section>
+      </div>
+    </div>
+    <footer>마이크를 끄면 음성 전달이 중단됩니다. 동의는 철회하거나 연결을 종료할 때까지 유지됩니다. 서버는 음성을 녹음하지 않습니다.</footer>
+  </div>
+  <p role="alert" id="error"></p>
+</main>
+</body>
+</html>

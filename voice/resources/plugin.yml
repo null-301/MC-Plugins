@@ -1,0 +1,17 @@
+name: FriendsVoice
+main: friends.voice.VoicePlugin
+version: 1.1.0
+api-version: '26.3'
+softdepend: [RealNames, TailChase, OpenAudioMc]
+commands:
+  audio:
+    aliases: [음성]
+    description: 개인 음성 연결 링크 열기
+    usage: /audio
+permissions:
+  friendsvoice.listen:
+    default: false
+  friendsvoice.broadcast:
+    default: false
+  friendsvoice.call:
+    default: false

@@ -1,0 +1,11 @@
+name: TailChase
+main: chase.TailChase
+version: 1.2.0
+api-version: '26.3'
+commands:
+  tail:
+    aliases: [꼬리잡기, 꼬리]
+    description: 꼬리잡기 규칙과 경기 관리
+  realname:
+    aliases: [실명]
+    description: 친구들에게 표시할 이름 등록

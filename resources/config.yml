@@ -1,0 +1,32 @@
+# 정품 UUID를 따옴표 안에 입력. 비우면 관리 명령은 서버 콘솔에서만 허용.
+manager: ''
+lobby-builder: ''
+# 편입 팀원 전용. 공격은 항상 표적 팀 한정. NONE / LEADER / MEMBERS / TEAM
+member-attack: NONE
+member-hearts: 10
+member-effects:
+  weakness: 0
+  slowness: 0
+  mining-fatigue: 0
+  hunger: 0
+  glowing: 0
+# 거리 0이면 거리 제한 없음. 피해량은 1초당 체력 단위(2 = 하트 1개).
+leash-blocks: 80
+warning-seconds: 15
+damage-per-second: 1.0
+# 기절과 심장 경고는 0이면 꺼짐
+down-seconds: 180
+heartbeat-blocks: 50
+diamond-cost: 1
+particle-ticks: 30
+discovery-blocks: 40
+name-angle: 40
+egg-speed: 1
+egg-regeneration: 1
+egg-strength: 1
+easy: true
+allow-duo: true
+# 아래 항목은 서버 재시작 시 반영. 오버월드 중심과 한 변의 길이.
+center-x: 0
+center-z: 0
+border: 1200

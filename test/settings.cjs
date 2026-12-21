@@ -1,0 +1,62 @@
+// Local 26.3 fixture only. Fake accounts share no data with an installed server.
+const {player,command,sleep}=require('../voice/test/paper.cjs')
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const dir='build/voice-test/'
+const state=()=>fs.readFileSync(dir+'plugins/TailChase/state.yml','utf8')
+const config=()=>fs.readFileSync(dir+'plugins/TailChase/config.yml','utf8')
+const bots=[]
+async function wait(fn,n=10000){
+  for(let i=0;i<n;i+=200){if(fn())return;await sleep(200)}
+  throw Error('Timed out: '+fn)
+}
+async function check(condition,label){
+  const offset=fs.statSync(dir+'boot.log').size
+  command('execute '+condition+' run say TEST_'+label)
+  await wait(()=>fs.readFileSync(dir+'boot.log').subarray(offset).toString().includes('TEST_'+label),3000).catch(()=>{throw Error(label)})
+  console.log('PASS',label)
+}
+async function run(){
+  command('tail stop')
+  await sleep(450)
+  for(const suffix of ['One','Two','Three','Four'])bots.push(player('Forest'+suffix))
+  await Promise.all(bots.map(b=>b.link))
+  for(const arg of ['체력 6','나약함 2','채굴피로 1','구속 1','발광 1','허기 1','경고 7','피해 0.5','거리 0','기절 40','공격 전원','알힘 0','시야각 60','추적비용 2'])command('tail 설정 '+arg)
+  command('tail 설정 체력 0')
+  command('tail 설정 공격 외부')
+  await check('if entity @a[name=ForestOne]','commands_processed')
+  await wait(()=>config().includes('diamond-cost: 2') && config().includes('member-hearts: 6'))
+  assert.match(config(),/member-hearts: 6\b/)
+  assert.match(config(),/member-attack: TEAM/)
+  command('tail start')
+  const ids=()=>[...state().matchAll(/^- ([a-f0-9-]{36})/gm)].map(m=>m[1])
+  await wait(()=>ids().length===4,25000)
+  const [prey,leader,other]=ids().map(id=>state().match(new RegExp(id+': (Forest\\w+)'))[1])
+  await sleep(1500)
+  command('damage '+prey+' 100 minecraft:player_attack by '+leader)
+  await sleep(1500)
+  command('scoreboard objectives add mc_hp dummy')
+  command('execute store result score '+prey+' mc_hp run attribute '+prey+' minecraft:max_health get')
+  await check('if score '+prey+' mc_hp matches 12','member_health')
+  await check('if entity @a[name='+prey+',nbt={active_effects:[{id:"minecraft:weakness",amplifier:1b},{id:"minecraft:glowing"},{id:"minecraft:mining_fatigue"},{id:"minecraft:hunger"},{id:"minecraft:slowness"}]}]','member_debuff')
+  command('tail 설정 체력 8')
+  await sleep(500)
+  command('execute store result score '+prey+' mc_hp run attribute '+prey+' minecraft:max_health get')
+  await check('if score '+prey+' mc_hp matches 16','change_during_game')
+  command('kill '+other)
+  await sleep(900)
+  await check('if entity @a[name='+other+',gamemode=adventure]','leader_stun')
+  command('tail 기절해제 '+other)
+  await sleep(500)
+  await check('if entity @a[name='+other+',gamemode=survival]','release')
+  command('kill '+other)
+  await sleep(900)
+  await check('if entity @a[name='+other+',gamemode=adventure]','stun_again')
+  command('tail 기절해제 전체')
+  await sleep(500)
+  await check('if entity @a[name='+other+',gamemode=survival]','release_all')
+  command('tail stop')
+  await sleep(500)
+  command('execute store result score '+prey+' mc_hp run attribute '+prey+' minecraft:max_health get')
+  await check('if score '+prey+' mc_hp matches 20','restore')
+}
+run().catch(e=>{console.error(e.message);process.exitCode=1}).finally(()=>bots.forEach(b=>b.quit()))
